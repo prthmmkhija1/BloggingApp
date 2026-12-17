@@ -1,0 +1,29 @@
+{
+  "name": "bloggingapp",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/prthmmkhija1/BloggingApp#readme",
+  "bugs": {
+    "url": "https://github.com/prthmmkhija1/BloggingApp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prthmmkhija1/BloggingApp.git"
+  },
+  "license": "ISC",
+  "author": "Pratham Makhija",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
