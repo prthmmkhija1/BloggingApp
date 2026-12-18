@@ -1,6 +1,7 @@
 const { Schema, model } = require("mongoose");
 //createHmac (crypto) for hashing and randomBytes for secret
-const { createHmac, randomBytes } = require("crypto") 
+const { createHmac, randomBytes } = require("crypto"); 
+const { createTokenForUser } = require("../services/auth");
 
 const userSchema = new Schema({
     fullName: {
@@ -54,7 +55,7 @@ userSchema.pre('save', function(next) {
 }); 
 
 //virtual fnc named matchPwd to check pwd in signin
-userSchema.static("matchPwd", async function(email, password) {
+userSchema.static("matchPwdAndGenerateToken", async function(email, password) {
     const user = await this.findOne({ email });
     if(!user) throw new Error('User not found');
 
@@ -67,7 +68,8 @@ userSchema.static("matchPwd", async function(email, password) {
 
     if(hashedPwd !== userProvidedHash) throw new Error('Incorrect password');
 
-    return user;
+    const token = createTokenForUser(user);
+    return token;
 });
 
 const User = model('user', userSchema);
